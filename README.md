@@ -26,6 +26,7 @@ Configuro la URL base en la constante BASE_URL de Main. En el adaptador añado l
 | Gson 2.15.0 | Generar el array JSON en el servidor e interpretarlo en el cliente. |
 | SLF4J Simple 2.0.20 | Mostrar los mensajes de registro del servidor. |
 | IntelliJ IDEA | Desarrollar y ejecutar la práctica. |
+
 He utilizado Gson para trabajar con el JSON en ambos lados. En el parser compruebo que la respuesta sea un array de enteros antes de construir la serie.
 
 ## 4. Estructura de la entrega y clases principales
@@ -57,6 +58,7 @@ He rehecho el cliente tres veces, manteniendo el mismo servidor y la misma estru
 | R1 | [develop](https://github.com/SofiaRivero333/kata4/tree/develop) | Muestro la serie completa. |
 | R2 | [develop_two](https://github.com/SofiaRivero333/kata4/tree/develop_two) | Muestro la serie y la cantidad de términos recibidos. |
 | R3 | [develop_three](https://github.com/SofiaRivero333/kata4/tree/develop_three) | Muestro la serie completa y, por separado, sus términos pares. |
+
 He dejado la versión final R3 y la documentación en master.
 
 ## 7. Evidencias de verificación y pruebas realizadas
