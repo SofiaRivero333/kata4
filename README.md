@@ -1,109 +1,152 @@
-# Kata 4: cliente HTTP de Fibonacci
+# Kata 4: Servicio web de Fibonacci con Javalin
 
 Autora: Sofía Rivero Perea
 
 ## 1. Objetivo de la entrega
-He creado un cliente Java que consulta un servicio HTTP local, comprueba el estado de la respuesta y transforma el JSON recibido en un objeto Series. Para ello utilizo un servidor basado en el ejemplo del profesor, que calcula los términos de Fibonacci solicitados.
-La versión final corresponde a R3, en la que muestro la serie completa y sus términos pares.
+
+En esta kata he desarrollado un servicio web con Javalin que permite consultar los términos de la serie de Fibonacci mediante peticiones HTTP.
+
+He separado la lógica del cálculo de la recepción de peticiones y la conversión a JSON mediante puertos y adaptadores. También he implementado un cliente Java para consultar el servicio y mostrar los resultados por consola.
 
 ## 2. Cómo compilar y ejecutar
-1. Abro el archivo pom.xml en IntelliJ IDEA como proyecto Maven.
-2. Configuro JDK 21 o superior y cargo las dependencias con Load Maven Changes.
-3. En el panel Maven, abro kata4 / Lifecycle y ejecuto compile.
-4. Ejecuto el método main de FibonacciServer.java con el triángulo verde y dejo el servidor en marcha.
-5. Ejecuto el método main de Main.java. Si no paso argumentos, el cliente solicita ocho términos y muestra el resultado por consola.
 
-### Servicio y datos de entrada
-Puedo ver el JSON en el navegador abriendo [http://localhost:8080/fibonacci?n=8](http://localhost:8080/fibonacci?n=8).
-Configuro la URL base en la constante BASE_URL de Main. En el adaptador añado la ruta /fibonacci y el parámetro n, con el que indico cuántos términos quiero consultar.
+1. Clonar o descargar el repositorio y abrirlo en IntelliJ IDEA como proyecto Maven.
+2. Configurar JDK 21 o superior y cargar las dependencias con Load Maven Changes.
+3. En el panel Maven, seleccionar Lifecycle y ejecutar compile.
+4. Ejecutar el método main de FibonacciServer.java y dejar el servidor en funcionamiento.
+5. Consultar el servicio desde el navegador o ejecutar Main.java para obtener la serie por consola.
 
 ## 3. Dependencias y versión de JDK
-| Tecnología | Uso |
-| --- | --- |
-| JDK 21 o superior | Compilar y ejecutar el proyecto, configurado para Java 21. Utilizo HttpClient para las peticiones HTTP. |
-| Maven | Gestionar la compilación y las dependencias de pom.xml. |
-| Javalin 7.2.4 | Arrancar el servidor local y publicar la ruta /fibonacci. |
-| Gson 2.15.0 | Generar el array JSON en el servidor e interpretarlo en el cliente. |
-| SLF4J Simple 2.0.20 | Mostrar los mensajes de registro del servidor. |
-| IntelliJ IDEA | Desarrollar y ejecutar la práctica. |
 
-He utilizado Gson para trabajar con el JSON en ambos lados. En el parser compruebo que la respuesta sea un array de enteros antes de construir la serie.
+| Tecnología | Versión | Uso |
+| --- | --- | --- |
+| Java | 21 o superior | Compilación y ejecución del proyecto. |
+| Maven | - | Gestión de dependencias y compilación. |
+| Javalin | 7.2.4 | Creación del servicio web y gestión de peticiones HTTP. |
+| Gson | 2.15.0 | Serialización y lectura de JSON. |
+| SLF4J Simple | 2.0.20 | Registro de mensajes del servidor. |
+| JUnit Jupiter | 5.11.4 | Pruebas automatizadas. |
 
 ## 4. Estructura de la entrega y clases principales
-He organizado el código en src/main/java, dentro del paquete software.ulpgc.katas. En la raíz están pom.xml, .gitignore y README.md.
+
+He organizado el código en `src/main/java`, dentro del paquete `software.ulpgc.katas`.
+
 | Clase o interfaz | Responsabilidad |
 | --- | --- |
-| Main | Configura la URL base, solicita la serie y muestra el resultado. |
-| architecture.domain.Series | Representa la serie mediante un array de enteros. |
-| architecture.ports.FibonacciService | Define el puerto de consulta mediante findSeries(int n). |
-| infrastructure.adapters.HttpFibonacciService | Implementa el puerto, envía el GET y comprueba el estado HTTP. |
-| infrastructure.adapters.GsonSeriesParser | Interpreta el JSON y construye un objeto Series. |
-| FibonacciServer | Arranca el servidor en el puerto 8080 y atiende las peticiones a /fibonacci. |
-| architecture.usecases.CalculateFibonacciSeriesUseCase | Calcula los términos de Fibonacci solicitados. |
-| infrastructure.adapters.ContextInput | Lee el parámetro n de la petición. |
-| infrastructure.adapters.GsonSeriesSerializer | Convierte la serie calculada en el JSON de respuesta. |
+| `FibonacciServer` | Arranca el servidor, registra la ruta y prepara las respuestas HTTP. |
+| `Series` | Representa la serie mediante un array de enteros. |
+| `UseCase` | Define el contrato de ejecución del caso de uso. |
+| `Input` | Define cómo obtener los datos de entrada. |
+| `Output` | Define la salida del caso de uso. |
+| `SeriesSerializer` | Define el contrato de serialización de la serie. |
+| `CalculateFibonacciSeriesUseCase` | Valida el rango y calcula Fibonacci. |
+| `ContextInput` | Adapta los parámetros de consulta de Javalin. |
+| `GsonSeriesSerializer` | Convierte la serie a JSON. |
+| `FibonacciService` | Define el puerto de consulta del cliente. |
+| `HttpFibonacciService` | Realiza las peticiones HTTP y comprueba su estado. |
+| `GsonSeriesParser` | Convierte la respuesta JSON en un objeto Series. |
+| `Main` | Ejecuta el cliente y muestra los resultados. |
 
-### Separación de responsabilidades
-Desde Main configuro el adaptador y solicito la serie mediante FibonacciService. He dejado la petición GET y la comprobación del estado HTTP en HttpFibonacciService. Si la respuesta es HTTP 200, paso su contenido a GsonSeriesParser para obtener un objeto Series.
-En el método show de Main muestro el resultado y, en R3, filtro los términos pares. El cálculo de Fibonacci lo mantengo en el servidor.
+He mantenido el modelo y el caso de uso independientes de Javalin y Gson. El servidor recibe la petición mediante `ContextInput`, delega el cálculo en `CalculateFibonacciSeriesUseCase` y devuelve el resultado convertido a JSON mediante `GsonSeriesSerializer`.
 
-## 5. Vídeo explicativo
-[Ver vídeo explicativo](https://youtu.be/QMoI7r1IC9w)
-Grabé el vídeo con la primera repetición, disponible en la rama develop.
+Las pruebas se encuentran en `src/test/java`, dentro de `CalculateFibonacciSeriesUseCaseTest`.
 
-## 6. Repeticiones de la kata
-He rehecho el cliente tres veces, manteniendo el mismo servidor y la misma estructura de consulta HTTP, conversión de JSON y presentación. En cada repetición he cambiado lo que muestro por consola.
-| Repetición | Rama | Variación |
+## 5. Contrato del servicio HTTP
+
+El servidor se ejecuta en `localhost`, en el puerto 8080.
+
+| Método | Ruta | Parámetro |
 | --- | --- | --- |
-| R1 | [develop](https://github.com/SofiaRivero333/kata4/tree/develop) | Muestro la serie completa. |
-| R2 | [develop_two](https://github.com/SofiaRivero333/kata4/tree/develop_two) | Muestro la serie y la cantidad de términos recibidos. |
-| R3 | [develop_three](https://github.com/SofiaRivero333/kata4/tree/develop_three) | Muestro la serie completa y, por separado, sus términos pares. |
+| GET | `/fibonacci` | `n`: número entero entre 0 y 47. |
 
-He dejado la versión final R3 y la documentación en master.
+El parámetro `n` indica la cantidad de términos solicitados. He limitado el rango para evitar valores que no puedan representarse mediante enteros de Java.
 
-## 7. Evidencias de verificación y pruebas realizadas
-Comprobé que la versión final compilara con JDK 21 y realicé las siguientes pruebas.
+### Petición válida
 
-### 7.1. Salida del programa en R3
-Con el servidor en marcha, consulté GET /fibonacci?n=8 y recibí HTTP 200 con este JSON:
+[http://localhost:8080/fibonacci?n=8](http://localhost:8080/fibonacci?n=8)
+
+Estado: HTTP 200.
+
+Tipo de contenido: application/json.
 
 ```json
 [0, 1, 1, 2, 3, 5, 8, 13]
 ```
 
-Al ejecutar Main sin argumentos, obtuve:
+### Petición inválida
+
+[http://localhost:8080/fibonacci?n=-1](http://localhost:8080/fibonacci?n=-1)
+
+Estado: HTTP 400.
+
+En la versión final, los errores también se devuelven en formato JSON.
+
+```json
+{
+  "error": "n debe estar entre 0 y 47."
+}
+```
+
+## 6. Repeticiones de la kata
+
+He mantenido el mismo dominio, la ruta HTTP y la separación de responsabilidades. Las variaciones se centran en la validación y la forma de devolver los errores.
+
+| Repetición | Rama | Variación |
+| --- | --- | --- |
+| R1 | [develop](https://github.com/SofiaRivero333/kata4/tree/develop) | Primera implementación del servicio de Fibonacci y su cliente. |
+| R2 | [develop_two_service](https://github.com/SofiaRivero333/kata4/tree/develop_two_service) | Reconstrucción del servicio con mensajes de error diferenciados, validación en el caso de uso y pruebas automatizadas. |
+| R3 | [develop_three_service](https://github.com/SofiaRivero333/kata4/tree/develop_three_service) | Respuestas de error en formato JSON. |
+
+La rama `master` contiene la versión final correspondiente a R3.
+
+## 7. Vídeo explicativo
+
+[Ver vídeo explicativo](https://youtu.be/QMoI7r1IC9w)
+
+El vídeo corresponde a la primera repetición, anterior a los cambios introducidos en R2 y R3.
+
+## 8. Evidencias de verificación y pruebas realizadas
+
+He comprobado la compilación de las tres repeticiones con Java 21.
+
+### 8.1. Comprobación del servicio HTTP
+
+| Petición | Estado HTTP | Resultado |
+| --- | --- | --- |
+| `/fibonacci?n=8` | 200 | [0,1,1,2,3,5,8,13] |
+| `/fibonacci?n=0` | 200 | [] |
+| `/fibonacci?n=-1` | 400 | n debe estar entre 0 y 47. |
+| `/fibonacci?n=48` | 400 | n debe estar entre 0 y 47. |
+| `/fibonacci?n=abc` | 400 | n debe ser un entero. |
+| `/fibonacci` | 400 | Falta el parámetro n. |
+
+### 8.2. Ejecución del cliente
+
+Con el servidor en funcionamiento, al ejecutar `Main` sin argumentos se obtiene:
 
 ```text
 Serie de Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13]
 Términos pares: [0, 2, 8]
 ```
 
-### 7.2. Serie vacía
-Ejecuté Main con el argumento 0. El servidor devolvió un array vacío y el cliente mostró:
+### 8.3. Pruebas automatizadas
+
+He incorporado seis pruebas para comprobar el caso de uso sin necesidad de arrancar el servidor:
+
+- Serie vacía.
+- Serie de un término.
+- Serie de ocho términos.
+- Máximo de 47 términos.
+- Rechazo de números negativos.
+- Rechazo de valores superiores a 47.
+
+Las pruebas se pueden ejecutar desde IntelliJ IDEA o desde Maven, seleccionando Lifecycle y test.
+
+Tanto R2 como R3 superan las seis pruebas.
 
 ```text
-Serie de Fibonacci: []
-Términos pares: []
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
 ```
-
-### 7.3. Petición fuera de rango
-Ejecuté Main con el argumento -1. El servidor rechazó la petición y obtuve:
-
-```text
-Error: El servicio respondió con HTTP 400.
-```
-
-### 7.4. Servicio no disponible
-Detuve FibonacciServer y volví a ejecutar Main sin argumentos. El cliente controló el fallo de conexión y mostró:
-
-```text
-Error: No se pudo consultar el servicio en http://localhost:8080.
-```
-
-### 7.5. Respuesta JSON inválida
-
-En una copia de prueba del servidor sustituí temporalmente result(output.result()) por result("esto no es JSON"). Arranqué esa copia y ejecuté Main. Aunque recibí HTTP 200, el cliente rechazó el contenido de la respuesta:
-
-```text
 Error: Respuesta JSON inválida.
 ```
