@@ -148,5 +148,3 @@ Tanto R2 como R3 superan las seis pruebas.
 Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
-Error: Respuesta JSON inválida.
-```
