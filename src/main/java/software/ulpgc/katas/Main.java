@@ -1,6 +1,7 @@
 package software.ulpgc.katas;
 
 import software.ulpgc.katas.infrastructure.adapters.HttpFibonacciService;
+import software.ulpgc.katas.architecture.ports.FibonacciService;
 
 import java.util.Arrays;
 
@@ -22,6 +23,7 @@ public class Main {
 
     private static void show(FibonacciService service, int n) {
         int[] values = service.findSeries(n).values();
+
         int[] evenValues = Arrays.stream(values)
                 .filter(value -> value % 2 == 0)
                 .toArray();
