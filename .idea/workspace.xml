@@ -4,21 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="56f59448-847a-4c0b-960c-c43c1fe86d9c" name="Changes" comment="Change of main">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/FibonacciServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/FibonacciServer.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/Main.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/UseCase.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/domain/Series.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/ports/FibonacciService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/ports/Input.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/ports/Output.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/ports/SeriesSerializer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/usecases/CalculateFibonacciSeriesUseCase.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/ContextInput.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesSerializer.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/HttpFibonacciService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/HttpFibonacciService.java" afterDir="false" />
+    <list default="true" id="56f59448-847a-4c0b-960c-c43c1fe86d9c" name="Changes" comment="Implement Fibonacci calculation and validation">
+      <change afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/ContextInput.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesSerializer.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -122,7 +110,10 @@
     <MESSAGE value="Define port of consulte" />
     <MESSAGE value="Implementing GET" />
     <MESSAGE value="Show series and amount of terms" />
-    <option name="LAST_COMMIT_MESSAGE" value="Show series and amount of terms" />
+    <MESSAGE value="Prepare service repetition" />
+    <MESSAGE value="Define domain model and service ports" />
+    <MESSAGE value="Implement Fibonacci calculation and validation" />
+    <option name="LAST_COMMIT_MESSAGE" value="Implement Fibonacci calculation and validation" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
