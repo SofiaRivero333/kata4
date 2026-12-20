@@ -1,7 +1,5 @@
 package software.ulpgc.katas;
 
-package software.ulpgc.katas;
-
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import software.ulpgc.katas.architecture.ports.Output;
