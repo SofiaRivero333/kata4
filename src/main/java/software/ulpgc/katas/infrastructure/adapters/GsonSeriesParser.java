@@ -1,7 +1,6 @@
 package software.ulpgc.katas.infrastructure.adapters;
 
 import com.google.gson.*;
-import software.ulpgc.katas.architecture.domain.Series;
 
 public class GsonSeriesParser {
     private final Gson gson = new GsonBuilder()

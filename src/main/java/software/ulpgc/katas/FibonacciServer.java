@@ -2,11 +2,6 @@ package software.ulpgc.katas;
 
 import io.javalin.Javalin;
 import io.javalin.http.Context;
-import software.ulpgc.katas.architecture.ports.Input;
-import software.ulpgc.katas.architecture.ports.Output;
-import software.ulpgc.katas.architecture.usecases.CalculateFibonacciSeriesUseCase;
-import software.ulpgc.katas.infrastructure.adapters.ContextInput;
-import software.ulpgc.katas.infrastructure.adapters.GsonSeriesSerializer;
 
 public class FibonacciServer {
     public static void main(String[] args) {
