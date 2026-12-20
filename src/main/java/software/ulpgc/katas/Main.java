@@ -1,6 +1,7 @@
 package software.ulpgc.katas;
 
 import software.ulpgc.katas.infrastructure.adapters.HttpFibonacciService;
+import software.ulpgc.katas.architecture.ports.FibonacciService;
 
 import java.util.Arrays;
 

@@ -4,9 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="56f59448-847a-4c0b-960c-c43c1fe86d9c" name="Changes" comment="Implement Fibonacci calculation and validation">
-      <change afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/ContextInput.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesSerializer.java" afterDir="false" />
+    <list default="true" id="56f59448-847a-4c0b-960c-c43c1fe86d9c" name="Changes" comment="Test Fibonacci use case independently">
+      <change afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/architecture/ports/FibonacciService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/FibonacciServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/FibonacciServer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/GsonSeriesParser.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/HttpFibonacciService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/software/ulpgc/katas/infrastructure/adapters/HttpFibonacciService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,7 +27,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="develop_two_service" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -58,7 +62,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "develop__two__service",
+    "git-widget-placeholder": "develop__three__service",
     "kotlin-language-version-configured": "true",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.0",
@@ -113,7 +117,10 @@
     <MESSAGE value="Prepare service repetition" />
     <MESSAGE value="Define domain model and service ports" />
     <MESSAGE value="Implement Fibonacci calculation and validation" />
-    <option name="LAST_COMMIT_MESSAGE" value="Implement Fibonacci calculation and validation" />
+    <MESSAGE value="Implement HTTP input and JSON serialization" />
+    <MESSAGE value="Publish Fibonacci route and handle HTTP errors" />
+    <MESSAGE value="Test Fibonacci use case independently" />
+    <option name="LAST_COMMIT_MESSAGE" value="Test Fibonacci use case independently" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
